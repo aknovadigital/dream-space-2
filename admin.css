@@ -129,3 +129,27 @@ body[data-theme="dark"] .profile-form input[readonly]{background:#252b23;color:#
  .sidebar{padding-bottom:env(safe-area-inset-bottom)}
  .nav{font-size:8px;line-height:1.15}
 }
+
+
+/* Dark-theme contrast fixes: editor controls and inventory badges */
+body[data-theme="dark"] #editor .modal-head .quiet,
+body[data-theme="dark"] #editor .modal-actions #cancelEditor{
+  background:#252b23!important;
+  color:#eeeae1!important;
+  border:1px solid #596052!important;
+}
+body[data-theme="dark"] #editor .modal-head .quiet:hover,
+body[data-theme="dark"] #editor .modal-actions #cancelEditor:hover{
+  background:#343d31!important;
+  color:#fff!important;
+  border-color:#8d987f!important;
+}
+body[data-theme="dark"] .pill{
+  background:#343d31!important;
+  color:#eeeae1!important;
+  border:1px solid #596052;
+}
+body[data-theme="dark"] .cover-tag{
+  background:#c5ae83!important;
+  color:#171913!important;
+}
