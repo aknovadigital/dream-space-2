@@ -153,3 +153,22 @@ body[data-theme="dark"] .cover-tag{
   background:#c5ae83!important;
   color:#171913!important;
 }
+
+/* Admin property inventory: visual cover-photo cards */
+.inventory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:16px;padding:2px}
+.inventory-card{min-width:0;overflow:hidden;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:flex;flex-direction:column}
+.inventory-card-media{height:190px;position:relative;background:var(--surface-2);overflow:hidden}
+.inventory-cover{display:block;width:100%;height:100%;object-fit:cover;background:var(--surface-2)}
+.inventory-cover-empty{display:grid;place-items:center;color:var(--muted);font-size:10px;letter-spacing:1.5px}
+.inventory-category{position:absolute;left:12px;top:12px;padding:5px 9px;background:#c5ae83;color:#171913;font-size:10px;text-transform:capitalize;font-weight:700}
+.inventory-card-body{padding:14px;display:flex;flex:1;flex-direction:column;gap:12px}
+.inventory-card-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.inventory-card-heading h3{margin:0;color:var(--ink);font-size:14px;line-height:1.45}
+.inventory-card-heading p{margin:5px 0 0;color:var(--muted);font-size:11px}
+.inventory-card-heading strong{white-space:nowrap;color:var(--teal);font-size:13px}
+.inventory-card-meta{display:flex;flex-wrap:wrap;gap:7px;color:var(--muted);font-size:10px}
+.inventory-card-meta span{padding:5px 7px;border:1px solid var(--line);background:var(--surface-2)}
+.inventory-card-actions{margin-top:auto;padding-top:4px}
+.inventory-card-actions .row-actions{justify-content:flex-end}
+.inventory-empty{padding:35px 15px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:700px){.inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.inventory-card-media{height:125px}.inventory-card-body{padding:10px;gap:9px}.inventory-card-heading{display:block}.inventory-card-heading h3{font-size:12px}.inventory-card-heading strong{display:block;margin-top:7px;font-size:12px}.inventory-card-meta{font-size:9px;gap:5px}.inventory-card-meta span{padding:4px 5px}.inventory-card-actions .row-actions{justify-content:flex-start}.inventory-card-actions .row-actions button{flex:1;padding:7px 5px}}
