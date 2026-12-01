@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Keep private portal pages out of search results
+Disallow: /admin.html
+Disallow: /broker.html
+
 Sitemap: https://dreamspaceestate.in/sitemap.xml
