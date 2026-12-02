@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11130f">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Private Property Preview | Dream Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+:root{--share-bg:#11130f;--share-panel:#191c17;--share-ink:#f1eee6;--share-muted:#a6a69a;--share-line:rgba(241,238,230,.18);--share-gold:#c5ae83}
+*{box-sizing:border-box}body{margin:0;background:var(--share-bg);color:var(--share-ink);font-family:"DM Sans",Arial,sans-serif}
+.share-header{height:76px;padding:0 clamp(18px,5vw,72px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--share-line)}
+.share-header img{width:132px;height:auto}.share-header span{font-size:9px;letter-spacing:2px;color:var(--share-gold)}
+.share-wrap{width:min(1120px,calc(100% - 36px));margin:42px auto 70px}
+.share-kicker{font-size:9px;letter-spacing:2.5px;color:var(--share-gold);text-transform:uppercase}
+.share-title{font:clamp(36px,6vw,68px)/1.04 "Playfair Display",Georgia,serif;font-weight:400;letter-spacing:-1.5px;margin:13px 0}
+.share-location{color:var(--share-muted);font-size:13px;margin:0 0 22px}
+.share-price{font:clamp(23px,3vw,32px) "Playfair Display",Georgia,serif;color:var(--share-gold)}
+.share-gallery{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;margin:26px 0}
+.share-main{height:clamp(300px,54vw,610px);background:#20251f;display:grid;place-items:center;overflow:hidden;position:relative}
+.share-main img,.share-main video{width:100%;height:100%;object-fit:contain}
+.share-thumbs{display:flex;flex-direction:column;gap:9px;max-height:610px;overflow:auto}
+.share-thumbs button{height:94px;flex:0 0 94px;padding:0;border:1px solid var(--share-line);background:#20251f;cursor:pointer;overflow:hidden}
+.share-thumbs img{width:100%;height:100%;object-fit:cover}
+.share-content{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:36px;margin-top:34px}
+.share-card{background:var(--share-panel);border:1px solid var(--share-line);padding:clamp(20px,3vw,30px)}
+.share-card h2{font:26px "Playfair Display",Georgia,serif;font-weight:400;margin:0 0 18px}
+.share-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.share-spec{padding:14px;background:#22261f;border:1px solid var(--share-line)}
+.share-spec small{display:block;color:var(--share-muted);font-size:10px;margin-bottom:7px}
+.share-spec b{font-size:14px;font-weight:600}
+.share-description{color:#d4d1c7;font-size:14px;line-height:1.85;white-space:pre-line}
+.share-features{color:#d4d1c7;font-size:13px;line-height:1.9}
+.share-broker{color:var(--share-muted);font-size:12px;line-height:1.7;margin-bottom:18px}
+.share-contact{display:grid;gap:10px}
+.share-contact a,.share-contact button{display:block;text-align:center;padding:14px 16px;text-decoration:none;font:600 10px "DM Sans",Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:1px solid var(--share-gold)}
+.share-whatsapp{background:#c5ae83;color:#171913}.share-enquire{background:transparent;color:var(--share-ink)}
+.share-form{display:grid;gap:10px;margin-top:20px}
+.share-form input,.share-form textarea{width:100%;padding:13px;background:#111510;color:var(--share-ink);border:1px solid var(--share-line);font:13px "DM Sans",Arial,sans-serif}
+.share-form textarea{min-height:95px;resize:vertical}
+.share-form button{padding:14px;background:#c5ae83;color:#171913;border:0;font-weight:700;cursor:pointer}
+.share-message{font-size:12px;color:var(--share-muted);line-height:1.6}
+.share-footer{border-top:1px solid var(--share-line);padding:24px;text-align:center;color:var(--share-muted);font-size:10px;letter-spacing:1px}
+.share-state{min-height:55vh;display:grid;place-items:center;text-align:center;padding:30px;color:var(--share-muted)}
+.share-state h1{font:36px "Playfair Display",Georgia,serif;color:var(--share-ink);font-weight:400}
+@media(max-width:760px){.share-header{height:66px;padding:0 17px}.share-header img{width:116px}.share-header span{font-size:8px}.share-wrap{margin:28px auto 48px}.share-gallery{grid-template-columns:1fr;gap:8px}.share-main{height:64vw;min-height:240px}.share-thumbs{flex-direction:row;max-height:none;overflow-x:auto}.share-thumbs button{height:68px;flex:0 0 88px}.share-content{grid-template-columns:1fr;gap:14px}.share-specs{gap:8px}.share-spec{padding:12px}.share-title{font-size:39px}}
+</style>
+</head>
+<body>
+<header class="share-header"><a href="index.html" aria-label="Dream Space home"><img src="assets/dream-space-logo-beige.svg" alt="Dream Space"></a><span>PRIVATE PROPERTY PREVIEW</span></header>
+<main id="shareRoot" class="share-state"><div><p class="share-kicker">DREAM SPACE</p><h1>Preparing your property preview</h1><p>Please wait…</p></div></main>
+<footer class="share-footer">DREAM SPACE · GOA PROPERTY</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="shared-property.js?v=20261202-1"></script>
+</body></html>
