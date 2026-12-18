@@ -14,7 +14,8 @@ window.dsMedia = (client, bucket) => {
     if (!jwt) throw Error('Sign in again to access media.');
     const query = new URLSearchParams({action,bucket,path:path||''});
     const res = await fetch(window.DS_CONFIG.supabaseUrl+'/functions/v1/ds-v2-r2-media?'+query,{
-      method:'POST', headers:{authorization:'Bearer '+jwt,apikey:window.DS_CONFIG.supabaseAnonKey,
+      method:'POST', signal:anonymous && typeof AbortSignal.timeout==='function' ? AbortSignal.timeout(8000) : undefined,
+      headers:{authorization:'Bearer '+jwt,apikey:window.DS_CONFIG.supabaseAnonKey,
       'content-type':file ? file.type : 'application/json'},
       body:file||JSON.stringify({paths})
     });
@@ -25,9 +26,16 @@ window.dsMedia = (client, bucket) => {
     const urls=[];
     for(let i=0;i<paths.length;i+=60) {
       const batch=paths.slice(i,i+60);
-      const result=await call('sign',null,null,batch);
-      if(result.urls?.length!==batch.length)throw Error('Incomplete media response.');
-      urls.push(...result.urls);
+      try {
+        const result=await call('sign',null,null,batch);
+        if(!Array.isArray(result.urls)||result.urls.length!==batch.length)throw Error('Incomplete media response.');
+        urls.push(...result.urls);
+      } catch(error) {
+        // Keep public listings usable during the migration while originals are retained.
+        // Never construct a public fallback for staff or broker files.
+        if(!isPublic)throw error;
+        for(const path of batch)urls.push(client.storage.from(bucket).getPublicUrl(path).data.publicUrl);
+      }
     }
     return urls;
   }
@@ -38,7 +46,9 @@ window.dsMedia = (client, bucket) => {
     signMany,
     createSignedUrl:path=>result(async()=>({signedUrl:(await signMany([path]))[0]})),
     download:path=>result(()=>call('download',path)),
-    upload:(path,file)=>result(()=>call('upload',path,file)),
+    upload:(path,file,options={})=>result(()=>call('upload',path,
+      options.contentType && (!file.type || file.type==='application/octet-stream')
+        ? file.slice(0,file.size,options.contentType) : file)),
     remove:paths=>result(()=>Promise.all(paths.map(path=>call('remove',path))))
   };
 };
