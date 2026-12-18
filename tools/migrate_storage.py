@@ -1,5 +1,5 @@
 """Dream Space storage migration. Requires Python 3.10+ and current boto3.
-Set SB_ENDPOINT (project S3 URL), SB_REGION, R2_ACCOUNT_ID, R2_BUCKET,
+Set SB_ENDPOINT (project S3 URL), SB_REGION,
 SB_ACCESS_KEY_ID, SB_SECRET_ACCESS_KEY, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY
 in a trusted runner. Use a dedicated private R2 bucket with no public domains.
 Never commit credentials. Run without arguments for source counts first.
@@ -94,11 +94,13 @@ def main():
     for name, files in snapshot.items():
         print(name, len(files), "objects,", sum(v[0] for v in files.values()), "bytes")
     if args.copy or args.verify:
-        account = os.environ["R2_ACCOUNT_ID"]
-        if not re.fullmatch("[0-9a-f]{32}", account):
+        account = "d0a6adad0f9ebfb59eada0da468a519b"
+        if os.environ.get("R2_ACCOUNT_ID",account) != account:
             raise ValueError("Check R2 account ID")
         dst = client("R2", f"https://{account}.r2.cloudflarestorage.com", "auto")
-        target = os.environ["R2_BUCKET"]
+        target = "dream-space-media"
+        if os.environ.get("R2_BUCKET",target) != target:
+            raise ValueError("Only Dream Space media bucket is allowed")
         dst.head_bucket(Bucket=target)
         written, checked = transfer(source, dst, target, snapshot, args.copy)
         print("New copies:", written, "Verified:", checked)
