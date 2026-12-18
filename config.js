@@ -26,16 +26,15 @@ window.dsMedia = (client, bucket) => {
     const urls=[];
     for(let i=0;i<paths.length;i+=60) {
       const batch=paths.slice(i,i+60);
+      let result;
       try {
-        const result=await call('sign',null,null,batch);
-        if(!Array.isArray(result.urls)||result.urls.length!==batch.length)throw Error('Incomplete media response.');
-        urls.push(...result.urls);
+        result=await call('sign',null,null,batch);
       } catch(error) {
-        // Keep public listings usable during the migration while originals are retained.
-        // Never construct a public fallback for staff or broker files.
         if(!isPublic)throw error;
-        for(const path of batch)urls.push(client.storage.from(bucket).getPublicUrl(path).data.publicUrl);
+        result=await call('sign',null,null,batch);
       }
+      if(!Array.isArray(result.urls)||result.urls.length!==batch.length)throw Error('Incomplete media response.');
+      urls.push(...result.urls);
     }
     return urls;
   }
