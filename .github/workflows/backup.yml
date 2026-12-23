@@ -64,3 +64,11 @@ jobs:
           BACKUP_KEY_ID: ${{ secrets.BACKUP_KEY_ID }}
           BACKUP_SECRET: ${{ secrets.BACKUP_SECRET }}
         run: tools/backup/photos.sh
+
+      # Runs only when every step above has passed.
+      - name: Remove old database backups
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.BACKUP_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_SECRET }}
+          KEEP: "14"
+        run: tools/backup/prune.sh

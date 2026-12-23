@@ -7,7 +7,9 @@
 2. encrypts the dump and stores it in the private Cloudflare R2 bucket `dream-space-backups`;
 3. downloads that stored copy and restores it into a throwaway database, then compares row counts,
    permissions, access rules and functions with the live site;
-4. copies all photos and videos to the same bucket. Files are never deleted there.
+4. copies all photos and videos to the same bucket. Photos are never deleted there;
+5. once everything above has passed, keeps the newest 14 database backups and deletes older ones
+   (change `KEEP` in the workflow).
 
 If any step fails, the run fails and GitHub emails whoever last edited the schedule.
 
@@ -52,4 +54,4 @@ Passwords keep working; everyone has to sign in again. Delete the decrypted file
 - Not included: edge function code and secrets, and Supabase dashboard settings.
 - GitHub pauses schedules in public repositories after 60 days without repository activity, and
   emails first. Re-enable it under Actions > Daily backup.
-- Database backups are kept forever unless you add an R2 lifecycle rule for the `database/` prefix.
+- A mistake must be noticed within the last 14 backups (about two weeks) to be recoverable.
