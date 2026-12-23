@@ -1,0 +1,66 @@
+name: Daily backup
+
+# This repository is public: never upload backups as artifacts or print data here.
+on:
+  schedule:
+    - cron: "47 20 * * *" # 02:17 India time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: throwaway
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    env:
+      TEST_DB_URL: postgresql://postgres:throwaway@localhost:5432/postgres
+      R2_ENDPOINT: https://d0a6adad0f9ebfb59eada0da468a519b.r2.cloudflarestorage.com
+      BACKUP_BUCKET: dream-space-backups
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install Postgres 17 tools
+        run: |
+          sudo apt-get install -y -q postgresql-common >/dev/null
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y >/dev/null
+          sudo apt-get install -y -q postgresql-client-17 >/dev/null
+          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+
+      - name: Dump the database
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          PGSSLMODE: require
+          OUT_DIR: ${{ runner.temp }}/backup
+        run: tools/backup/dump.sh
+
+      - name: Encrypt, store and fetch back
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.BACKUP_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_SECRET }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          OUT_DIR: ${{ runner.temp }}/backup
+        run: tools/backup/store.sh
+
+      - name: Test restoring the stored backup
+        run: tools/backup/backup-test.sh "$RUNNER_TEMP/backup/fetched.dump" "$RUNNER_TEMP/backup/source.txt"
+
+      - name: Back up photos
+        env:
+          MEDIA_KEY_ID: ${{ secrets.MEDIA_KEY_ID }}
+          MEDIA_SECRET: ${{ secrets.MEDIA_SECRET }}
+          BACKUP_KEY_ID: ${{ secrets.BACKUP_KEY_ID }}
+          BACKUP_SECRET: ${{ secrets.BACKUP_SECRET }}
+        run: tools/backup/photos.sh
